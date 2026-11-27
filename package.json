@@ -9,29 +9,30 @@
     "url": "https://github.com/yakuhzi/notify-workflow.git"
   },
   "type": "module",
-  "exports": "./dist/index.js",
+  "exports": "./dist/src/index.js",
   "scripts": {
     "build": "tsc",
-    "start": "node --env-file=.env ./dist/index.js",
+    "start": "node --env-file=.env ./dist/src/index.js",
     "start:dev": "npx @github/local-action . src/main.ts .env",
     "release": "./release.sh",
     "lint": "eslint .",
     "format": "prettier --write ."
   },
   "dependencies": {
-    "@actions/core": "^1.11.1",
-    "@telegraf/entity": "^0.6.0",
-    "axios": "^1.9.0"
+    "@actions/core": "^3.0.1",
+    "@telegraf/entity": "^0.7.0",
+    "axios": "^1.21.1"
   },
   "devDependencies": {
-    "@eslint/js": "^9.28.0",
-    "@types/node": "^22.15.30",
-    "@typescript-eslint/eslint-plugin": "^8.33.1",
-    "@typescript-eslint/parser": "^8.33.1",
-    "eslint": "^9.28.0",
-    "global": "^4.4.0",
-    "typescript": "^5.8.3",
-    "typescript-eslint": "^8.33.1"
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.11",
+    "@typescript-eslint/eslint-plugin": "^8.74.0",
+    "@typescript-eslint/parser": "^8.74.0",
+    "eslint": "^10.16.0",
+    "globals": "^17.14.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "prettier": "^3.10.1"
   },
   "engines": {
     "node": ">=20.0.0"

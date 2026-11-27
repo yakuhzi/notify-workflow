@@ -12,8 +12,8 @@ inputs:
     description: 'Chat to send the status'
     required: true
 runs:
-  using: 'node20'
-  main: 'dist/index.js'
+  using: 'node24'
+  main: 'dist/src/index.js'
 branding:
   color: 'blue'
   icon: 'send'
