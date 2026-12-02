@@ -1,9 +1,7 @@
 import * as core from '@actions/core'
 import { escapers } from '@telegraf/entity'
 
-export const getRefDescription = (repositoryUrl: string): string => {
-  const ref = process.env['GITHUB_REF']!
-
+export const getRefDescription = (repositoryUrl: string, ref: string): string => {
   if (ref.startsWith('refs/tags/')) {
     const tag = ref.replace('refs/tags/', '')
     return `Tag: 🎯 [${escapers.MarkdownV2(tag)}](${escapers.MarkdownV2(`${repositoryUrl}/releases/tag/${tag}`)})`
@@ -22,8 +20,7 @@ export const getRefDescription = (repositoryUrl: string): string => {
   return ''
 }
 
-export const getStatusMessage = (repositoryUrl: string): string => {
-  const runId = process.env['GITHUB_RUN_ID']!
+export const getStatusMessage = (repositoryUrl: string, runId: string): string => {
   const url = `${repositoryUrl}/actions/runs/${runId}`
 
   switch (core.getInput('job-status', { required: true })) {

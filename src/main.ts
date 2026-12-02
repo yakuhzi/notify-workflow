@@ -7,7 +7,10 @@ export async function run(): Promise<void> {
   try {
     const botToken = core.getInput('bot-token', { required: true })
     const chatId = core.getInput('chat-id', { required: true })
-    const repository = process.env['GITHUB_REPOSITORY']!
+    const repository = getEnvironmentVariable('GITHUB_REPOSITORY')
+    const ref = getEnvironmentVariable('GITHUB_REF')
+    const runId = getEnvironmentVariable('GITHUB_RUN_ID')
+
     const [, repositoryName] = repository.split('/')
     const repositoryUrl = `https://github.com/${repository}`
     core.info(`📧️ Sending Telegram message with workflow status`)
@@ -15,8 +18,8 @@ export async function run(): Promise<void> {
     const message =
       `*🚀 GitHub Actions Workflow*\n` +
       `Repository: 🔗 [${escapers.MarkdownV2(repositoryName)}](${escapers.MarkdownV2(repositoryUrl)})\n` +
-      `${getRefDescription(repositoryUrl)}\n` +
-      `Status: ${getStatusMessage(repositoryUrl)}`
+      `${getRefDescription(repositoryUrl, ref)}\n` +
+      `Status: ${getStatusMessage(repositoryUrl, runId)}`
 
     await axios.get(`https://api.telegram.org/bot${botToken}/sendMessage`, {
       params: {
@@ -33,4 +36,14 @@ export async function run(): Promise<void> {
       core.setFailed(`⚠️ Unexpected error: '${error as string}'`)
     }
   }
+}
+
+function getEnvironmentVariable(variableName: string): string {
+  const value = process.env[variableName]
+
+  if (!value) {
+    throw new Error(`Missing required environment variable: ${variableName}`)
+  }
+
+  return value
 }
